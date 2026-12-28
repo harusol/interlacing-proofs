@@ -47,7 +47,7 @@ def main():
                 imports[path.stem] = {m for m in re.findall(r'^import +([\w.]+)', content, re.M)
                                       if not m.startswith('Mathlib.')}
                 shutil.copyfile(path, src/path.name)
-        if not {'CombineFinish', 'Question63', 'Eight'} <= imports.keys():
+        if not {'CombineFinish', 'Question63', 'Eight', 'FourCriterion', 'FourCarriers', 'TetraFinish'} <= imports.keys():
             raise RuntimeError('missing endpoint')
         if any(not deps <= imports.keys() for deps in imports.values()):
             raise RuntimeError('unresolved import')
@@ -60,7 +60,8 @@ def main():
             f = src/(name+'.lean')
             output = run(['lean', '-j1', '-DwarningAsError=true', '-R', str(src),
                           '-o', str(build/(name+'.olean')), str(f)], src, env)
-            if name in ('EulerianTN','Question63','CombineFinish','Eight'):
+            if name in ('EulerianTN','Question63','CombineFinish','Eight',
+                        'TetraFinish','FourCriterion','FourCarriers'):
                 print(output, flush=True)
             print(sha256(f.read_bytes()).hexdigest(), name, 'compiled', flush=True)
 

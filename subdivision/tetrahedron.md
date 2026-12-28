@@ -2,6 +2,8 @@
 
 For a uniform triangulation of a tetrahedron, eight minors of order at most four decide full interlacing. This answers the size-four case of the first part of [Athanasiadis–Wagner, Question 6.4](https://arxiv.org/pdf/2404.12989v2#page=17). It does not classify higher sizes or decide which numerical data admit a geometric realization. The proof below uses a direct factorization valid at the singular join as well. No limiting step or inverse matrix is needed.
 
+Both directions are [verified in Lean 4](lean/proofs/FourCriterion.lean). See the [verification guide](lean/) for the hypotheses and commands.
+
 ## Statement
 
 Let $s,B,d$ be the respective numbers of interior vertices in each original edge, each original triangle and the whole tetrahedron of a uniform triangulation. Set $c=[X^2]\left(h_4-h_{\partial 4}\right)$. Put
@@ -18,7 +20,7 @@ For the size-four list, the following are equivalent.
 2. The eight minors specified below are nonnegative.
 3. $s,B,d\ge1$, $L\ge0$ and $K\ge0$.
 
-The same result holds algebraically for the table below with $s,B,d$ nonnegative integers, $c$ an integer and $F>0$. If $s,d\ge1$ and $B>1$ are given, just the two minors $FL(B-1)$ and $FK$ suffice. No minimality of the list of eight is asserted.
+The same result holds algebraically for the table below with $s,B,d$ nonnegative integers, $c$ an integer and $F>0$. If $s,d\ge1$ and $B>1$ are given, just the two minors $FL(B-1)$ and $FK$ suffice. The latter reduction is [`Four.two_tests`](lean/proofs/FourCriterion.lean). No minimality of the list of eight is asserted.
 
 ## From faces to coefficients
 
@@ -118,7 +120,7 @@ $$
 
 Since $dV'+J=e$ and $dJ+V'=f$, it becomes exactly $(d,e,f,1),(1,f,e,d)$. The intermediate interior rows already agree with $M$. This proves the factorization for all parameters in the stated range. Any finite minor sees only finitely many intermediate indices by the finite row supports, so ordinary Cauchy–Binet proves TN for every order.
 
-**Independent symbolic check.** [factor_certificate.py](factor_certificate.py) substitutes $s=1+S,B=1+T,d=1+D$ and $x=(u_0\ell+v_0 u)/(u_0+v_0)$ with nonnegative parameters and $u_0+v_0>0$. It clears a common positive denominator, expands all 15, 30 and 10 local minors of orders one, two and three as integer polynomials, and checks coefficientwise nonnegativity. It also constructs $M$ independently by the recurrence and checks the product identities. Run it with `python3 -B factor_certificate.py` from this directory. The infinite-matrix sufficiency argument above remains a written proof.
+**Independent symbolic check.** [factor_certificate.py](factor_certificate.py) substitutes $s=1+S,B=1+T,d=1+D$ and $x=(u_0\ell+v_0 u)/(u_0+v_0)$ with nonnegative parameters and $u_0+v_0>0$. It clears a common positive denominator, expands all 15, 30 and 10 local minors of orders one, two and three as integer polynomials, and checks coefficientwise nonnegativity. It also constructs $M$ independently by the recurrence and checks the product identities. Run it with `python3 -B factor_certificate.py` from this directory. The [Lean factorization](lean/proofs/TetraFactor.lean) holds on the entire integer lattice. [The infinite product argument](lean/proofs/StripGlobal.lean) and [the final sign transfer](lean/proofs/TetraFinish.lean) prove sufficiency for every minor order without a finite cutoff.
 
 ## Check on the geometric example
 

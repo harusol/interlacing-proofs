@@ -6,7 +6,7 @@
 * **6.4, second part. No.** A uniform triangulation of a tetrahedron satisfies the strong interlacing property and has a Lace minor of determinant $-232$. This disproves the proposed implication.
 * **6.4, first part at size four.** For a uniform triangulation of a tetrahedron, eight specific minors of orders two to four decide full interlacing. See [the criterion and proof](tetrahedron.md). The classification in arbitrary dimension remains open here.
 
-[Lean 4 proofs and verification instructions](lean/) cover the two main answers and the necessity direction of the size-four criterion.
+[Lean 4 proofs and verification instructions](lean/) cover both main answers and both directions of the size-four criterion.
 
 ## Conventions
 
@@ -131,7 +131,7 @@ This refutes the proposed implication for the infinite matrix. The minor crosses
 
 * [Colored barycentric subdivision](lean/proofs/EulerianTN.lean) proves total nonnegativity of the full doubly infinite matrix for every positive number of colors. The [link to the subdivision formulas](lean/proofs/Question63.lean) takes equations (8) and (9) of [Athanasiadis](https://arxiv.org/pdf/2003.13372#page=8) as input.
 * [The geometric counterexample](lean/proofs/CombineFinish.lean) verifies a triangulation by convex hulls, its restrictions and strong interlacing, and the negative minor of the induced transformation.
-* The [size-four criterion](tetrahedron.md) has a written proof in both directions. [Eight.lean](lean/proofs/Eight.lean) derives the parameter inequalities from the eight minors. The converse uses a written factorization, with [a symbolic check](factor_certificate.py) of its local minors and the reconstruction identities.
+* The [size-four criterion](tetrahedron.md) is proved in both directions in [FourCriterion.lean](lean/proofs/FourCriterion.lean). Under the stated face-count hypotheses, the eight tests imply nonnegativity of every finite minor of the same infinite matrix. [FourCarriers.lean](lean/proofs/FourCarriers.lean) also recovers the original five example polynomials from the general transform.
 
 ## Finite checks
 
