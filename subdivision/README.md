@@ -3,7 +3,10 @@
 [Athanasiadis and Wagner, §6, Questions 6.3 and 6.4](https://arxiv.org/pdf/2404.12989v2#page=17)
 
 * **6.3. Yes.** Colored barycentric subdivision is fully interlacing for every positive number of colors. The argument factors the infinite coefficient matrix using two refinements of a cardinal spline.
-* **6.4, second part. No.** A uniform triangulation of a tetrahedron satisfies the strong interlacing property and has a Lace minor of determinant $-232$. The general characterization in the first part remains open here.
+* **6.4, second part. No.** A uniform triangulation of a tetrahedron satisfies the strong interlacing property and has a Lace minor of determinant $-232$. This disproves the proposed implication.
+* **6.4, first part at size four.** For a uniform triangulation of a tetrahedron, eight specific minors of orders two to four decide full interlacing. See [the criterion and proof](tetrahedron.md). The classification in arbitrary dimension remains open here.
+
+[Lean 4 proofs and verification instructions](lean/) cover the two main answers and the necessity direction of the size-four criterion.
 
 ## Conventions
 
@@ -29,6 +32,8 @@ $$
 N_m(y)=N[0,1,\ldots,m](y)=\frac{1}{(m-1)!}\sum_{a=0}^m(-1)^a\binom ma(y-a)_+^{m-1}.
 $$
 
+We keep the multiplicity at each knot at most $m$ throughout the refinements.
+
 **Insertion.** Insert $a_0<c<a_m$. Let $L,R$ be the first and last $m+1$ knots of the enlarged sorted list. The divided-difference recursion, first at distinct nodes and then by limits, gives
 
 $$
@@ -37,7 +42,7 @@ N[a_0,\ldots,a_m]=
 +\frac{a_m-c}{a_m-\min(c,a_1)}N[R].
 $$
 
-Outside the open support the old list stays consecutive. Thus each old column contributes only to its own row or the next, with nonnegative weights. In any minor a nonzero matching of distinct columns to distinct rows has to preserve order. Each insertion matrix is TN, and so are products by Cauchy–Binet. For any finite set of columns in an infinite refinement, only knots in the finite span of their supports matter, up to an order-preserving shift of indices.
+If $c$ equals an endpoint, use the consecutive window obtained by keeping the same multiset of knots. In this case, as for insertions beyond the endpoints, the old spline remains a single consecutive window. Thus each old column contributes only to its own row or the next, with nonnegative weights. In any minor a nonzero matching of distinct columns to distinct rows has to preserve order. Each insertion matrix is TN, and so are products by Cauchy–Binet. For any finite set of columns in an infinite refinement, only knots in the finite span of their supports matter, up to an order-preserving shift of indices.
 
 **First refinement.** For $m=n+1$ increase every integer's multiplicity to $n+1$. On $(v,v+1)$ the new splines have $n+1-k$ copies of $v$ and $k+1$ copies of $v+1$, in order $k=0,\ldots,n$. For $y=v+t$ they have values $\binom nk t^k(1-t)^{n-k}$. Indeed the confluent divided difference extracts the coefficient of $z^k$ in $(1+z-t)^n/(1+z)^{n+1-k}$, since all left endpoint terms vanish. Expand in powers of $-t$ and use $[z^k](1+z)^{k-1-j}=(-1)^k\binom jk$ for $j\ge0$. Hence the matrix of Bernstein coefficients of $N_{n+1}(y-i)$, with columns $i$ and rows $(v,k)$ in lexicographic order, is TN.
 
@@ -122,6 +127,12 @@ $$
 
 This refutes the proposed implication for the infinite matrix. The minor crosses a block boundary.
 
+## How the proofs were checked
+
+* [Colored barycentric subdivision](lean/proofs/EulerianTN.lean) proves total nonnegativity of the full doubly infinite matrix for every positive number of colors. The [link to the subdivision formulas](lean/proofs/Question63.lean) takes equations (8) and (9) of [Athanasiadis](https://arxiv.org/pdf/2003.13372#page=8) as input.
+* [The geometric counterexample](lean/proofs/CombineFinish.lean) verifies a triangulation by convex hulls, its restrictions and strong interlacing, and the negative minor of the induced transformation.
+* The [size-four criterion](tetrahedron.md) has a written proof in both directions. [Eight.lean](lean/proofs/Eight.lean) derives the parameter inequalities from the eight minors. The converse uses a written factorization, with [a symbolic check](factor_certificate.py) of its local minors and the reconstruction identities.
+
 ## Finite checks
 
 From this directory, with Python 3.9 or later on Linux or macOS, run
@@ -130,8 +141,10 @@ From this directory, with Python 3.9 or later on Linux or macOS, run
 python3 -B tetra.py
 python3 -B tetra.py --test
 python3 -B knots.py
+python3 -B criterion.py --test
+python3 -B factor_certificate.py
 ```
 
-[tetra.py](tetra.py) builds the simplices from rational coordinates, checks volumes and restrictions, and computes the transformation independently from carrier counts and row differences. [knots.py](knots.py) checks insertion against the coefficient formulas through degree 10 and eight colors. The general result relies on the proof above. This submission has no Lean formalization.
+[tetra.py](tetra.py) builds the simplices from rational coordinates, checks volumes and restrictions, and computes the transformation independently from carrier counts and row differences. [knots.py](knots.py) checks insertion against the coefficient formulas through degree 10 and eight colors. [criterion.py](criterion.py) computes the eight minors directly and compares their signs with the parameter inequalities. The symbolic check expands all 55 minors of a local matrix over an integer polynomial ring.
 
-Related background includes [Wang, Xu and Xu on splines and Eulerian numbers](https://arxiv.org/abs/0808.2349) and [Liu and Mao on finite transformation matrices](https://arxiv.org/abs/2607.01577). Research, computations and writing assisted by OpenAI Codex.
+Related background includes [Wang, Xu and Xu on splines and Eulerian numbers](https://arxiv.org/abs/0808.2349) and [Liu and Mao on finite transformation matrices](https://arxiv.org/abs/2607.01577). Research, computations, formalization and writing assisted by OpenAI Codex and GPT-6.3 Astra via Claude Code.
