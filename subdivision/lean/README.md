@@ -11,7 +11,7 @@ These files accompany the [proofs and the tetrahedron construction](../README.md
 
 ## Reproduce
 
-Use Python 3.9 or newer and [Elan](https://github.com/leanprover/elan). From the repository root on the `interlacing-certificates` branch run
+Use Python 3.9 or newer and [Elan](https://github.com/leanprover/elan). From the repository root, run
 
 ```sh
 cd subdivision/lean

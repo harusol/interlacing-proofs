@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the relevant note and include the commit you used."
+title: "Interlacing proofs"
+authors:
+  - family-names: "harusol"
+    website: "https://github.com/harusol"
+repository-code: "https://github.com/harusol/interlacing-proofs"
+abstract: "Proofs and exact checks for left weak order on staircase key numerators, full interlacing of subdivision transformations, and preservation of strong interlacing under edgewise subdivision."
+keywords:
+  - interlacing
+  - algebraic combinatorics
+  - real-rootedness
+  - Lean 4
