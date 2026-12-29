@@ -24,9 +24,11 @@
 
 ## 3. 沿边细分能保留强交错性吗？
 
-[同一篇论文的问题 6.2](https://arxiv.org/pdf/2404.12989v2#page=16)从已经证明的二等分情形出发，问结论能否推广到任意整数 $r\ge 2$。第三篇给出了肯定的书面证明，并附有精确算术测试。有限测试只用来检查具体例子。这篇尚无完整的 Lean 形式化证明。
+[同一篇论文的问题 6.2](https://arxiv.org/pdf/2404.12989v2#page=16)从已经证明的二等分情形出发，问结论能否推广到任意整数 $r\ge 2$。答案是肯定的。第三篇给出了两种证明。Lean 验证了矩阵方法，证明对所有这样的 $r$，细分后仍然满足强交错性。形式化以文献中的几何与多项式对应公式为起点。这些公式本身的几何推导不在本次验证范围内。
 
-[一般证明](edgewise/) · [测试代码](edgewise/check.py)
+[短证明](edgewise/) · [矩阵证明](edgewise/sections.md) · [Lean 主定理](edgewise/lean/proofs/Edgewise.lean) · [测试代码](edgewise/check.py)
+
+第二篇和第三篇用到了同一个矩阵。[英文摘要](RESULTS.md)列出了各题的结论、验证范围及相关文献。
 
 ## 如何复算
 
@@ -38,6 +40,6 @@ cd interlacing-proofs
 python3 -B check.py
 ```
 
-以上命令会运行八项 Python 检查。若只想重建第二篇的反例，可以单独运行 `python3 -B subdivision/tetra.py`，查看输出末尾的 `"det":-232`。Lean 验证需要另行按[第一篇](staircase/README.md#lean-4)和[第二篇](subdivision/lean/README.md)的说明运行。
+以上命令会运行八项 Python 检查。若只想重建第二篇的反例，可以单独运行 `python3 -B subdivision/tetra.py`，查看输出末尾的 `"det":-232`。Lean 验证需要单独运行。[第一篇](staircase/README.md#lean-4)和[第二篇](subdivision/lean/README.md)使用 Lean 4.29.1。[第三篇](edgewise/lean/README.md)使用 Lean 4.36.0。第二篇验证 93 个模块，第三篇验证 23 个模块，其中 13 个与第二篇共用。
 
 由 [harusol](https://github.com/harusol) 维护。研究、计算、形式化和写作使用了 OpenAI Codex，第二篇另有通过 Claude Code 使用的 GPT-6.3 Astra 参与。欢迎[指出问题或提供相关文献](https://github.com/harusol/interlacing-proofs/issues)。

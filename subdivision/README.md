@@ -82,6 +82,8 @@ $$
 
 The first factor selects rows in increasing order. The second is the second refinement with row $a-\ell$ and column $-k$, reversing both orders. Cauchy–Binet applies since every minor uses only finitely many intermediate indices. Thus $G$ is fully interlacing. For the $r$-colored barycentric subdivision, apply the $r$-fold edgewise transformation to the ordinary barycentric one, taking $a=0$ and **$m=n$**. This proves 6.3 for every $n,r\ge1$.
 
+Keeping all residues in descending order gives a single fully interlacing column. The [matrix proof](../edgewise/sections.md) explains how this also yields the comparisons in Question 6.2. See [AllSections.lean](lean/proofs/AllSections.lean) for the simultaneous statement.
+
 ## 6.4. A negative minor across two blocks
 
 Start with a tetrahedron on ordered vertices $0,1,2,3$.

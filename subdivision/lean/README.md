@@ -5,6 +5,7 @@ These files accompany the [proofs and the tetrahedron construction](../README.md
 | Result | Lean entry point | Scope |
 | --- | --- | --- |
 | Question 6.3 | [`Spline.Eulerian.colored_all`](proofs/EulerianTN.lean) | Every finite ordered minor of the doubly infinite Lace matrix is nonnegative, for all dimensions and all positive numbers of colors. |
+| All residues together | [`Spline.allSections_tn`](proofs/AllSections.lean) | After multiplication by a power of the geometric sum, stacking sections in descending residue order preserves full interlacing. See the [connection to 6.2](../../edgewise/sections.md). |
 | Identification of the polynomials | [`Spline.Eulerian.from_subdivision_formulas`](proofs/Question63.lean) | Given the coefficient forms of [equations (8) and (9)](https://arxiv.org/pdf/2003.13372#page=8), the columns of the resulting transformation equal the explicit list used by `colored_all`. |
 | Question 6.4, second part | [`Combine.counterexample`](proofs/CombineFinish.lean) | A specific uniform triangulation satisfies strong interlacing and has a Lace minor of determinant $-232$. |
 | Question 6.4, first part at size four | [`Four.criterion` and `Four.finite_test`](proofs/FourCriterion.lean) | Both directions of the [parameter criterion](../tetrahedron.md) and the equivalence between eight tests and all finite ordered minors. |
@@ -19,9 +20,9 @@ lake exe cache get
 lake env python3 -B verify.py --replay -j 2
 ```
 
-The compiler is pinned to Lean 4.29.1. The [manifest](lake-manifest.json) pins Mathlib and its dependencies. The Python script uses only the standard library. It compiles all 92 local modules in dependency order in a fresh temporary directory, prints source hashes and treats warnings as errors. The `--replay` option then asks Lean's `leanchecker` to replay each module separately. Lean and imported library declarations are trusted. With `-j 1` the script checks one module at a time.
+The compiler is pinned to Lean 4.29.1. The [manifest](lake-manifest.json) pins Mathlib and its dependencies. The Python script uses only the standard library. It compiles all 93 local modules in dependency order in a fresh temporary directory, prints source hashes and treats warnings as errors. The `--replay` option then asks Lean's `leanchecker` to replay each module separately. Lean and imported library declarations are trusted. With `-j 1` the script checks one module at a time.
 
-The expected final line is `92 modules compiled and replayed`. The main theorems report only `propext`, `Classical.choice` and `Quot.sound`. No precompiled project modules are included.
+The [local verification log](replay.txt) records the compiler version, source hashes, axiom reports and individual replays. The expected final line is `93 modules compiled and replayed`. The main theorems report only `propext`, `Classical.choice` and `Quot.sound`. No precompiled project modules are included.
 
 ## Reading the formal statements
 

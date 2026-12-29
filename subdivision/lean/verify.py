@@ -61,7 +61,7 @@ def main():
             output = run(['lean', '-j1', '-DwarningAsError=true', '-R', str(src),
                           '-o', str(build/(name+'.olean')), str(f)], src, env)
             if name in ('EulerianTN','Question63','CombineFinish','Eight',
-                        'TetraFinish','FourCriterion','FourCarriers'):
+                        'TetraFinish','FourCriterion','FourCarriers','AllSections'):
                 print(output, flush=True)
             print(sha256(f.read_bytes()).hexdigest(), name, 'compiled', flush=True)
 

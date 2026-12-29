@@ -142,6 +142,7 @@ def check_edge():
 def main():
     rng = Random(720044)
     pairs = comparisons = unequal = 0
+    distinct = set()
     for roots in [(), (1,), (0,), (0,0,1), (1,)*4, (1,1,3,4)] + [
             tuple(rng.randrange(j%2,5) for _ in range(rng.randrange(2,9)))
             for j in range(12)]:
@@ -154,13 +155,15 @@ def main():
                 f = add(f,g)
             test.extend([(terms[0],False),(f,False),(add(f,q),False)])
         for p,proportional in test:
+            distinct.add((p, q))
             pairs += 1
             for r in (2,3,4,6):
                 for s in (1,2,5):
                     checks,other = verify(p,q,proportional,r,s)
                     comparisons += checks
                     unequal += other
-    print("Input pairs:",pairs)
+    print("Input cases:", pairs)
+    print("Distinct coefficient pairs:", len(distinct))
     print("Section comparisons:",comparisons)
     print("Strict unequal-order comparisons:",unequal)
     print("Iterated edgewise checks:",check_edge())

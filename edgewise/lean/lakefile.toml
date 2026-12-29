@@ -1,0 +1,7 @@
+name = "EdgewiseChecks"
+version = "0.1.0"
+
+[[require]]
+name = "RealRooted"
+git = "https://github.com/PerAlexandersson/RealRooted.git"
+rev = "cf3fbe1ddf547e0acad7ecd9f5a03faf2171b808"
