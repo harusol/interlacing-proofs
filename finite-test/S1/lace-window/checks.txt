@@ -1,0 +1,8 @@
+paper: 20 local determinants, reversal and two rank-deficient controls passed
+tetrahedron: first negative order 4 values -290 -232
+singular negative control: window passes, three-block determinant -1
+exhaustive rectangular test matrices 28500
+positive products with repeated and zero rows 100
+recurrence arrays with matching least orders, ranks and five-block checks 400
+size-four arrays with positive mass 29396 accepted 2121
+barycentric sizes 24 edgewise pairs 440

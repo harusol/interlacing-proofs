@@ -1,4 +1,4 @@
-"""Run the eight documented Python checks. Lean has separate build instructions."""
+"""Run the documented Python checks. Lean has separate build instructions."""
 from pathlib import Path
 import subprocess
 import sys
@@ -13,6 +13,9 @@ CHECKS = [
     ("subdivision", "criterion.py", "--test"),
     ("subdivision", "factor_certificate.py"),
     ("edgewise", "check.py"),
+    ("finite-test/S1/lace-window", "test_window.py"),
+    ("finite-test/S1/lace-window", "check_geometry.py"),
+    ("finite-test/S1/lace-window", "check_solid.py"),
 ]
 
 

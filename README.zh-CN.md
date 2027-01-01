@@ -2,7 +2,9 @@
 
 [English](README.md) · [Python 自动检查](https://github.com/harusol/interlacing-proofs/actions/workflows/checks.yml)
 
-把两个多项式的实根分别染成红、蓝两色，再把它们从小到大排在数轴上。如果两种颜色能轮流出现，就称它们的根交错。这里允许相等的根按合适的顺序排列。三篇笔记研究了哪些操作会保留这种规律。
+把两个多项式的实根分别染成红、蓝两色，再把它们从小到大排在数轴上。如果两种颜色能轮流出现，就称它们的根交错。这里允许相等的根按合适的顺序排列。这里的三篇笔记和一篇预印本研究了哪些操作会保留这种规律。
+
+**预印本** · [均匀剖分完全交错性的有限判据](finite-test/) · [英文全文](finite-test/preprint.pdf) · [Lean 和 Python 附件](finite-test/S1/)
 
 ## 1. 交换相邻的两个数值，交错性会消失吗？
 
@@ -17,8 +19,8 @@
 这两个术语有各自的数学定义。[Athanasiadis 和 Wagner 的论文第 6 节](https://arxiv.org/pdf/2404.12989v2#page=17)提出了两个相关问题。
 
 - **问题 6.3** 的答案是肯定的。对任意正整数种颜色，彩色重心细分都具有完全交错性。Lean 证明了显式多项式对应的矩阵满足要求。把这些多项式与细分对应起来时，用到了[文献中的公式 (8) 和 (9)](https://arxiv.org/pdf/2003.13372#page=8)。
-- **问题 6.4 后半问** 的答案是否定的。我们构造的四面体剖分有 30 个顶点、58 个小四面体，满足强交错性。但对应矩阵有一个四阶子式等于 **−232**，违反了完全交错性的要求。
-- **问题 6.4 前半问** 在四面体情形有了充要判据。只需检查八个指定的子式。更高维的一般分类仍待解决。
+- **问题 6.4 后半问** 的答案是否定的。我们构造的四面体剖分有 30 个顶点、58 个小四面体，满足强交错性。但对应矩阵有一个四阶子式等于 **−232**，而且整个无限矩阵的一至三阶子式全部非负，所以恰好在第四阶首次失败。
+- **问题 6.4 前半问** 有了[适用于任意维度的充要判据](finite-test/)。给定一个有 $n$ 个顶点的单形及其均匀剖分，只需检查无限矩阵中指定的 $2n$ 行、$n$ 列。这个有限矩阵还能确定负子式首次出现的阶数。对于四面体，若只问是否完全交错，检查八个指定子式就够了。
 
 [证明与构造](subdivision/) · [八个子式](subdivision/tetrahedron.md) · [Lean 验证范围与命令](subdivision/lean/)
 
@@ -40,6 +42,6 @@ cd interlacing-proofs
 python3 -B check.py
 ```
 
-以上命令会运行八项 Python 检查。若只想重建第二篇的反例，可以单独运行 `python3 -B subdivision/tetra.py`，查看输出末尾的 `"det":-232`。Lean 验证需要单独运行。[第一篇](staircase/README.md#lean-4)和[第二篇](subdivision/lean/README.md)使用 Lean 4.29.1。[第三篇](edgewise/lean/README.md)使用 Lean 4.36.0。第二篇验证 93 个模块，第三篇验证 23 个模块，其中 13 个与第二篇共用。
+以上命令会运行 11 项 Python 检查。若只想重建第二篇的反例，可以单独运行 `python3 -B subdivision/tetra.py`，查看输出末尾的 `"det":-232`。Lean 验证需要单独运行。[第一篇](staircase/README.md#lean-4)和[第二篇](subdivision/lean/README.md)使用 Lean 4.29.1。[第三篇](edgewise/lean/README.md)使用 Lean 4.36.0。第二篇验证 93 个模块，第三篇验证 23 个模块，其中 13 个与第二篇共用。预印本的[验证说明](finite-test/S1/)列出了 49 个模块的复验方法，部分几何证明沿用第二篇。
 
 由 [harusol](https://github.com/harusol) 维护。研究、计算、形式化和写作使用了 OpenAI Codex，第二篇另有通过 Claude Code 使用的 GPT-6.3 Astra 参与。欢迎[指出问题或提供相关文献](https://github.com/harusol/interlacing-proofs/issues)。

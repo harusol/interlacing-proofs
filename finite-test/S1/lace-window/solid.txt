@@ -1,0 +1,3 @@
+Trivial simplex, sizes 3 to 24. Negative order-two witness in every size.
+79937 solid minors checked, including 4895 Goodman-Sun special minors.
+First negative special minor at order n in even sizes, none in odd sizes.

@@ -16,6 +16,12 @@ This holds in every dimension for every positive number of colors. Cardinal spli
 
 [Proof](subdivision/README.md#63-two-tn-matrices-from-knot-insertion) · [Lean theorem](subdivision/lean/proofs/EulerianTN.lean) · [Subdivision formulas](subdivision/lean/proofs/Question63.lean)
 
+## 6.4 · A finite criterion in every dimension
+
+For a uniform triangulation of a simplex on $n$ vertices, take rows 1 through $2n$ and columns 1 through $n$ of the Lace matrix, using the labels of equation (2) in the preprint. For every $d$, this rectangle has all minors through order $d$ nonnegative exactly when the entire matrix does. It therefore detects the least order of failure, which is at most $n$ if a failure exists. One may test consecutive columns with arbitrary rows. Feasibility of the face numbers is assumed.
+
+[Preprint and reproduction guide](finite-test/) · [Lean scope and checks](finite-test/S1/)
+
 ## 6.4 · Strong interlacing does not imply full interlacing
 
 A uniform triangulation of a tetrahedron with face vector $(30,113,142,58)$ satisfies strong interlacing. In its Lace matrix, rows 3–6 and columns 1–4, counted from zero, cross a block boundary and give
@@ -29,7 +35,7 @@ $$
 \end{pmatrix}=-232.
 $$
 
-For the characterization question, eight specified minors suffice and are necessary at size four. We leave the general higher-dimensional classification open.
+All 424 nonempty minors through order three in the rectangle are nonnegative. By the general criterion, the first negative minor in the infinite matrix occurs at order four. For tetrahedra, a separate eight-minor criterion suffices to decide full interlacing.
 
 [Construction](subdivision/README.md#64-a-negative-minor-across-two-blocks) · [Eight-minor criterion](subdivision/tetrahedron.md) · [Lean counterexample](subdivision/lean/proofs/CombineFinish.lean) · [Lean criterion](subdivision/lean/proofs/FourCriterion.lean)
 
@@ -37,7 +43,7 @@ For the characterization question, eight specified minors suffice and are necess
 
 From the repository root, run `python3 -B subdivision/tetra.py` to reconstruct the example and `python3 -B check.py` for the full Python suite. These tests are separate from Lean.
 
-The [6.2 formalization](edgewise/lean/) starts from polynomial identities for uniform triangulations and derives the required consecutive simplex interlacing internally. For [6.3 and 6.4](subdivision/lean/), the colored transformation uses published coefficient formulas, the counterexample includes its geometric realization, and the criterion concerns the face-count formulas. The two Lean projects use different pinned toolchains.
+The [6.2 formalization](edgewise/lean/) starts from polynomial identities for uniform triangulations and derives the required consecutive simplex interlacing internally. For [6.3 and 6.4](subdivision/lean/), the colored transformation uses published coefficient formulas, the counterexample includes its geometric realization, and the criterion concerns the face-count formulas. The finite criterion uses Lean 4.29.1, as does the earlier subdivision project. The edgewise project uses Lean 4.36.0.
 
 ## Relation to earlier work
 

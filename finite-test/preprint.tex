@@ -1,0 +1,586 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=24mm,top=29mm,bottom=30mm]{geometry}
+\usepackage{lmodern,fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,float}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18555E}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdfauthor={Ruiyuan Liu},pdftitle={A finite test for full interlacing of uniform triangulations}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\textsc{Ruiyuan Liu}}
+\fancyhead[R]{\small\textit{A finite test for full interlacing}}
+\fancyfoot[C]{\thepage}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\TN}{\mathrm{TN}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Lace}{\operatorname{Lace}}
+\newcommand{\doiurl}[1]{\url{https://doi.org/#1}}
+\newcommand{\accessed}{(accessed 1 January 2027)}
+\setlength{\emergencystretch}{1.6em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\sffamily\small\bfseries PREPRINT}\hfill 1 January 2027
+\par\smallskip\hrule
+\begin{center}
+{\Large\bfseries A finite test for full interlacing of uniform triangulations\par}
+\medskip
+{\large Ruiyuan Liu\par}
+\smallskip
+{\small Independent Researcher\par}
+\end{center}
+\begin{abstract}
+Full interlacing of a subdivision transformation requires all minors of a
+doubly infinite matrix to be nonnegative. For a uniform triangulation of
+a simplex on $n$ vertices, we show that one $2n\times n$ submatrix
+determines this property. The same submatrix works for every prescribed
+upper bound on the order of the minors. Thus it also detects the least
+order at which a negative minor occurs. The proof glues two matrices
+along common rows and allows vanishing minors. Within the finite test
+one may restrict to consecutive columns, but in every odd size at least
+three, imposing consecutive rows as well can miss a negative minor of
+order two. We give a strongly interlacing triangulation of a tetrahedron
+whose first negative minors occur at order four.
+\end{abstract}
+\noindent\textit{Keywords.} Uniform triangulation, full interlacing, total nonnegativity, generalized Hurwitz matrix.
+
+\section{A test in the face numbers}\label{s:intro}
+A uniform triangulation of a simplex induces a linear transformation of
+$h$-polynomials. If $h(\Delta,x)=\sum_{j=0}^{n}h_j(\Delta)x^j$ and
+$\dim\Delta=n-1$, the $h$-polynomial after an $\F$-uniform subdivision
+is $\sum_{j=0}^{n}h_j(\Delta)p_{n,j}(x)$ \cite{A}. The coefficient
+vectors of the $p_{n,j}$ are the columns of the finite transformation
+matrix. Full interlacing also tests how the coefficient rows interact
+with their translates. Athanasiadis and Wagner \cite[Question 6.4]{AW}
+ask for conditions on the face numbers that ensure full interlacing, and
+in particular whether strong interlacing suffices. We give a finite necessary and sufficient condition. For a
+tetrahedron with strong interlacing, we show that all minors through
+order three can be nonnegative while an order-four minor is negative.
+
+More precisely, let $\F=(f(i,m))_{0\le i\le m\le n}$ be a feasible $f$-triangle, $n\ge1$.
+Thus the restriction of a uniform triangulation to every original face
+on $m$ vertices has $f(i,m)$ faces on $i$ vertices, including the empty
+face. Write $\sigma_m$ for a simplex on $m$ vertices and put
+\[
+ h_m(x)=\sum_{i=0}^m f(i,m)x^i(1-x)^{m-i}.
+\]
+For each size $m$, the polynomials $p_{m,j}$ are determined by \cite[Proposition 4.6]{A}
+\begin{equation}\label{eq:rec}
+\begin{aligned}
+p_{m,0}&=h_m &&(0\le m\le n),\\
+p_{m+1,j+1}-p_{m+1,j}&=(x-1)p_{m,j} &&(0\le j\le m<n).
+\end{aligned}
+\end{equation}
+Set $p_j=p_{n,j}$ and $q=n+1$. The matrix of
+\cite[Definition 3.5]{AW} for this column is
+\begin{equation}\label{eq:lace}
+ A=\Lace((p_0,\ldots,p_n)^{\mathsf T}),\qquad
+ A_{qu+j,k}=[x^{k-u}]p_j(x)
+ \quad (u,k\in\Z,\ 0\le j\le n).
+\end{equation}
+Coefficients outside the degree range are zero. We use increasing indices
+for minors and write $[a,b]$ for an integer interval. Write $\TN_d$ for
+nonnegativity of all minors of order at most $d$, and $\TN$ for this
+condition at every order. The latter is called TP in \cite{AW}. Full
+interlacing means that $A\in\TN$.
+
+\begin{theorem}\label{th:main}
+Let $W=A[1,\ldots,2n\mid1,\ldots,n]$, with the integer labels of \eqref{eq:lace}.
+For every integer $d\ge0$,
+\[
+ A\in\TN_d \quad\Longleftrightarrow\quad W\in\TN_d.
+\]
+In particular $A\in\TN$ if and only if $W\in\TN$. If a negative minor
+exists, a negative minor of least order occurs in $W$ and its order is
+at most $n$.
+\end{theorem}
+
+The condition uses face numbers alone and assumes realizability.
+Section~\ref{s:glue} proves an order-preserving gluing theorem, and
+Section~\ref{s:proof} applies it to the translates in \eqref{eq:lace}.
+Section~\ref{s:tetra} revisits the counterexample recorded in \cite{Liu}
+and proves that no negative minor of smaller order occurs anywhere in $A$.
+
+\subsection{Relation to generalized Hurwitz matrices}\label{s:hurwitz}
+As observed in \cite[Remark 3.1]{AW}, these are generalized Hurwitz
+matrices. Indeed, define $a_{q\ell-j}=[x^\ell]p_j$ for $\ell\in\Z$
+and $0\le j\le n$. The residue classes are distinct, and
+$A_{i,k}=a_{qk-i}$. By Lemma~\ref{lem:basis} below, $a_0=a_{n^2}=1$
+and $a$ vanishes outside $[0,n^2]$. The positive-index and doubly
+infinite versions have the same minors up to translation by multiples
+of $(q,1)$.
+
+For $n\ge2$, write $k=n\alpha+\beta$, with $0\le\alpha<n$ and
+$1\le\beta\le n$. The special minors of Goodman and Sun
+\cite[Theorem 2.1]{GS}, also discussed in \cite{HKK}, are
+\begin{equation}\label{eq:delta}
+ \Delta_k=\det(a_{qj-i+\beta})_{0\le i,j\le\alpha}
+ =\det W[q-\beta,\ldots,q-\beta+\alpha\mid1,\ldots,\alpha+1].
+\end{equation}
+Here $W$ retains the labels of $A$. Strict positivity of all these
+minors suffices for total nonnegativity. Conversely, any negative
+$\Delta_k$ rules it out. Thus where none of the $\Delta_k$ vanish, the
+classical theorem already decides the all-orders question.
+
+Zero minors arise even for a bisected segment. In that case $W$ has rows $(2,0),(1,1),(1,1),(0,2)$.
+After deleting repeated rows of $A$, successive supports meet at most at
+a common endpoint and are ordered from left to right. Only the identity
+permutation can contribute to a nonzero determinant. Thus $A\in\TN$, yet $\Delta_3=0$.
+
+Tyaglov and Kushel announced finite criteria for total nonnegativity of
+generalized Hurwitz matrices in two conference abstracts \cite{KT,Ty}.
+Those abstracts concern the all-orders decision. They do not specify
+an equivalence for each order bound $d$. Theorem~\ref{th:main} gives a single
+rectangle that works for every $d$ in the subdivision setting. The proof uses only the ranks and supports of
+overlapping submatrices.
+
+\begin{proposition}\label{prop:solid}
+For the trivial triangulation on $n\ge3$ vertices, every minor of $W$
+of order less than $n$ on consecutive rows and consecutive columns is
+nonnegative. If $n$ is odd, the same holds at order $n$. Yet $W$ has
+a negative minor of order two.
+\end{proposition}
+\begin{proof}
+Here $p_j=x^j$ and $W$ consists of two copies of $I_n$ stacked vertically.
+For $r<n$, a run of $r$ rows lying in one copy gives only nonnegative
+minors. A run crossing the join contains both $e_n^{\mathsf T}$ and
+$e_1^{\mathsf T}$ in one-based coordinates. No interval of $r$ columns
+contains both endpoints, so the determinant is zero. At order $n$ the
+rows form a cyclic shift of $I_n$, an even permutation for odd $n$.
+Rows $2,n+1$ and columns $1,2$ give determinant $-1$.
+\end{proof}
+Consequently even testing \emph{all} the inequalities $\Delta_k\ge0$
+can fail. For even $n\ge4$, the first negative special minor in this
+example has order $n$, since the shift by one row is odd.
+
+Two limitations are distinct here. The bisected segment shows why
+strict positivity can exclude a totally nonnegative matrix. The trivial simplex shows why
+relaxing the signs in that test can overlook a failure, or locate it at
+too high an order. In Section~\ref{s:proof} we retain consecutive columns
+while allowing the row selection to vary freely.
+
+\section{Gluing across common rows}\label{s:glue}
+
+Let $M$ be a real matrix with finite or infinite sets of integer row and column labels. We allow empty blocks and use $*$ for the full index set.
+
+\begin{theorem}[Gluing]\label{th:glue}
+Partition the rows of $M$ into consecutive groups $U,C,V$ and the
+columns into consecutive groups $D,J,E$, in these orders, with $J$
+finite. Suppose
+\begin{equation}\label{eq:cut}
+ M=\begin{pmatrix}
+ * & * & 0\\
+ 0 & G & 0\\
+ 0 & * & *
+ \end{pmatrix},\qquad G=M[C\mid J].
+\end{equation}
+Fix an integer $d\ge0$. If every set of at most $d$ columns of $G$ is
+linearly independent, then
+\[
+ M\in\TN_d\quad\Longleftrightarrow\quad
+ M[U\cup C\mid *]\in\TN_d\ \text{and}\ M[C\cup V\mid *]\in\TN_d .
+\]
+In particular full column rank of $G$ suffices simultaneously for all $d$.
+\end{theorem}
+
+The issue is a minor taking rows in both $U$ and $V$ while possibly
+missing $C$ altogether. We first show how to recover information from
+the skipped rows.
+
+Use positions $0,\ldots,s-1$ within an $s\times s$ matrix $B$.
+Call $w$ alternating if $(-1)^i w_i\ge0$ for all $i$. For an
+$(s-1)\times s$ matrix $T$, let $N(T)_j=(-1)^j\det T_{\widehat j}$,
+where the hat deletes a column. Then $T N(T)=0$ and $vN(T)$ is the
+determinant obtained by placing a row $v$ above $T$.
+
+\begin{lemma}\label{lem:sign}
+Let $s\ge2$, $\det B<0$ and $B\in\TN_{s-1}$. If both $w$ and $Bw$
+are alternating, then $w=0$. Moreover, the last component of
+$z=\adj(B)e_0$ is nonzero.
+\end{lemma}
+\begin{proof}
+The checkerboard signs of $\adj(B)$ imply that it preserves alternating
+vectors. Thus $(\det B)w=\adj(B)Bw$ is alternating, forcing $w=0$.
+
+The second assertion follows from \cite[Lemma 4.2(ii)]{Adm}.
+For completeness, let $T$ be obtained by deleting the first row and
+last column of $B$. If $\det T=0$, invertibility of $\adj(B)$ implies
+that deleting some other row $j>0$ and the last column gives a positive
+minor. Delete that same row from $T$ to obtain $V'$. Then
+$w=(N(V'),0)$ is alternating. The first entry of $Bw$ is the positive
+minor just found, entry $j$ is $\pm\det T=0$, and the others vanish by
+repetition. This contradicts the first assertion. We take the empty
+determinant to be one.
+\end{proof}
+
+\begin{lemma}\label{lem:skip}
+Choose a negative minor of $M$ of least order $s$, and among these
+one minimizing the difference between the last and first row labels.
+Let $B=M[I\mid K]$ be its matrix, with extreme row labels $a,b$.
+If $s\ge2$, then $M[y\mid K]z=0$ for every row label $a<y<b$,
+where $z=\adj(B)e_0$.
+\end{lemma}
+\begin{proof}
+Since $Bz=(\det B)e_0$, the assertion holds on the selected interior
+rows. For a skipped row $y$, form $T$ from that row and the $s-2$
+selected interior rows in order, restricted to $K$. Minimality of $s$
+makes $w=N(T)$ alternating. The interior entries of $Bw$ vanish by
+repetition. At the endpoints,
+\[
+ (Bw)_0=\det\begin{pmatrix}M[a\mid K]\\T\end{pmatrix}\ge0,\qquad
+ (-1)^{s-1}(Bw)_{s-1}=\det\begin{pmatrix}T\\M[b\mid K]\end{pmatrix}\ge0,
+\]
+since both minors have shorter row span. Lemma~\ref{lem:sign} gives
+$w=0$. Move row $y$ to the top of the second determinant, now zero.
+The other rows are exactly the last $s-1$ rows of $B$, so expansion
+gives $M[y\mid K]z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:glue}]
+Necessity follows by restriction. Suppose both submatrices pass and
+$M$ fails. Choose $B$ as in Lemma~\ref{lem:skip}. Then $2\le s\le d$,
+$a\in U$ and $b\in V$. Extend $z$ by zero to the unselected columns,
+giving $\widetilde z$. All of $C$ lies strictly between $a$ and $b$, so
+the lemma and \eqref{eq:cut} give $G(\widetilde z|_J)=0$. The restriction
+has at most $s$ nonzero coordinates. The independence hypothesis forces
+$\widetilde z|_J=0$.
+
+On $K$, retain the entries of $z$ in $E$ and set all others to zero,
+obtaining $w$. On selected rows in $U\cup C$, $Bw$ vanishes by support.
+On selected rows in $V$, it agrees with $Bz$, also zero there.
+The last row of $B$ is nonzero, so the largest selected column belongs
+to $J\cup E$. Its coordinate in $z$ is nonzero by Lemma~\ref{lem:sign},
+which excludes $J$. Hence $w\ne0$, contradicting invertibility of $B$.
+\end{proof}
+
+At $d=2$, for example, the columns of
+$\left(\begin{smallmatrix}1&1&1\\1&2&3\end{smallmatrix}\right)$
+are pairwise independent although the matrix lacks full column rank.
+Some independence is essential. Take $C$ to be the middle row and $J$
+the middle three columns of
+\[
+ \begin{pmatrix}1&1&1&0&0\\0&1&1&1&0\\0&0&1&1&1\end{pmatrix}.
+\]
+Each two-row submatrix using $C$ is $\TN$, but the determinant on $J$
+is $-1$.
+
+\section{From overlapping translates to one rectangle}\label{s:proof}
+
+Besides $h_0=1$, we need just three hypotheses for $1\le m\le n$, namely
+$h_m(0)=1$, $\deg h_m<m$ and $h_m(1)\ne0$. They follow respectively
+from the empty face, the Euler relation for a ball, and $h_m(1)=f(m,m)>0$.
+
+\begin{lemma}\label{lem:basis}
+At each size $m$, the polynomials $p_{m,0},\ldots,p_{m,m}$ form a basis
+of $\R[x]_{\le m}$, and
+$[x^0]p_{m,j}=\mathbf1_{j=0}$ and $[x^m]p_{m,j}=\mathbf1_{j=m}$.
+In particular $p_1,\ldots,p_{n-1}$ form a basis of
+$\mathrm{span}\{x,\ldots,x^{n-1}\}$.
+\end{lemma}
+\begin{proof}
+Induct from $p_{0,0}=1$. The differences at size $m+1$ in
+\eqref{eq:rec} form a basis of $(x-1)\R[x]_{\le m}$. Evaluation at
+$1$ shows that $h_{m+1}$ completes it. Successive partial sums preserve
+the basis property. The constant term drops from $1$ to $0$ at the
+first step only. The coefficient of $x^{m+1}$ rises from $0$ to $1$
+at the last step only. This gives the endpoint identities and places
+the $n-1$ independent interior rows in the indicated space.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Set $I_t=[qt+1,qt+2n]$ and $K_t=[t+1,t+n]$ for $t\in\Z$.
+The endpoint identities show that the rows in $I_t$ are supported on
+$K_t$. Translation invariance gives $A[I_t\mid K_t]=W$.
+In powers $0,\ldots,n-1$ its rows are the coefficient vectors of
+\begin{equation}\label{eq:rows}
+ p_1/x,\ldots,p_n/x,\quad p_0,\ldots,p_{n-1}.
+\end{equation}
+Thus every $A[I_t\mid *]$ is $\TN_d$ if $W$ is.
+
+For $u=t+1$ the overlaps of two consecutive rectangles are
+\[
+ I_t\cap I_{t+1}=[qu+1,qu+n-1],\qquad
+ K_t\cap K_{t+1}=[u+1,u+n-1].
+\]
+On these rows and columns the common block is
+$G=([x^k]p_j)_{1\le j,k\le n-1}$, invertible by Lemma~\ref{lem:basis}.
+For $n=1$ the overlaps are empty.
+Starting at any $I_a$, append $I_{a+1},I_{a+2},\ldots$ in order.
+At each step the rows already included meet the new rows in precisely
+this common block. Earlier rows vanish to the right of the shared
+columns, and later rows vanish to their left. Theorem~\ref{th:glue}
+applies to every finite union so obtained. Every finite selection of
+rows lies in one such union. This proves sufficiency, and necessity is
+immediate. The equivalences for $d=s-1,s$ preserve the first failure at
+order $s$. There are only $n$ columns in $W$.
+\end{proof}
+
+\begin{corollary}\label{cor:cols}
+For $A\in\TN_d$ it is necessary and sufficient that for each
+$1\le r\le\min(d,n)$, all minors of $W$ on any $r$ rows and $r$
+consecutive columns be nonnegative.
+\end{corollary}
+\begin{proof}
+The first half of \eqref{eq:rows} is a basis by Lemma~\ref{lem:basis}.
+Hence $W$ has independent columns. Apply the sign-regularity criterion
+of Alseidi and Garloff \cite[Theorem 2]{AG} to $W^{\mathsf T}$ successively
+from order two. At order $r$ any $r-1$ rows are independent, and each
+interval of $r$ rows has rank $r$. Its maximal minors have common weak
+sign $+$ by hypothesis, with at least one positive. Induction from
+entrywise nonnegativity gives $W\in\TN_d$. Now use Theorem~\ref{th:main}.
+\end{proof}
+
+\section{A tetrahedron with first failure at order four}\label{s:tetra}
+The construction and a negative determinant below appeared in the
+author's earlier notes \cite{Liu}, along with an all-orders criterion
+at size four. We determine the least order of failure in the full
+infinite matrix.
+
+\begin{proposition}\label{prop:tetra}
+There is a uniform triangulation of a tetrahedron with the strong
+interlacing property such that $A\in\TN_3$ and $A\notin\TN_4$.
+The finite matrix of its subdivision transformation is $\TN$.
+\end{proposition}
+
+\begin{proof}
+Order the original vertices $0,1,2,3$ and trisect each edge.
+On each triangular face with ordered vertices $A_0<B_0<C_0$,
+join its barycenter $o$ to the nine boundary vertices.
+Let $P,Q$ be the two trisection points on $A_0B_0$ in that order.
+Insert the barycenter $v$ of $A_0oP$ and join it to the three corners.
+Do the same for $w$ in $A_0ov$. These triangulations agree on shared
+edges. Each face has $9+2+2=13$ small triangles.
+
+Cone the boundary to the tetrahedron's barycenter $O$.
+On edge $01$ choose $P$ as above and split $OP$ at its midpoint.
+In each of the two incident faces, the link of $P$ is the path
+$A_0,v,o,Q$ of length three (Fig.~\ref{fig:link}). Thus $OP$ is in
+six tetrahedra, each split into two. The new vertex has the two
+old endpoints and six link vertices as neighbors. Removing $OP$
+leaves a net gain of seven edges. The boundary is unchanged, so
+uniformity is preserved. There are $4\cdot13+6=58$ tetrahedra.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.80\linewidth]{Figure_1.pdf}
+\caption{Face subdivision and link of $P$. Left, the labels $A,B,C$ stand
+for $A_0,B_0,C_0$ and the positions show incidence only. Right, the two
+paths form the link cycle in the boundary. Primes mark the other face.
+OpenAI Codex (GPT-6) wrote the TikZ code for this diagram.}
+\label{fig:link}
+\end{figure}
+
+Write $\theta_m=h_m-h(\Gamma_m,x)$, where $\Gamma_m$ is the subdivided
+boundary of $\sigma_m$ in its own dimension. The tetrahedral boundary has face
+counts $(28,78,52)$. The cone has face counts $(29,106,130,52)$. Splitting six
+tetrahedra adds six tetrahedra in total. Each of the six triangles
+through $OP$ becomes two, and the six split tetrahedra each acquire
+one internal triangle. This gives Table~\ref{tab:faces}.
+
+\begin{table}[H]
+\centering
+\caption{Restrictions to original faces on $m$ vertices. Counts start at vertices.}
+\label{tab:faces}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$m$ & Nonempty face counts & $h_m$ & $\theta_m$\\
+\midrule
+2 & $4,3$ & $1+2x$ & $x$\\
+3 & $12,24,13$ & $1+9x+3x^2$ & $2x+2x^2$\\
+4 & $30,113,142,58$ & $1+26x+29x^2+2x^3$ & $x+4x^2+x^3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By \cite[Section 6]{AW}, strong interlacing at size four requires
+$h_2,h_3$ to be real-rooted and each nonzero $\theta_m$, $2\le m\le4$,
+to be real-rooted of degree $m-1$ with nonnegative coefficients and
+interlaced by $h_{m-1}$. Here $h_1=1$, and the root $-1/2$ of $h_2$
+is between $-1$ and $0$. At the two roots of $x^2+4x+1$, the value
+of $h_3$ reduces to $-2-3x$. Its signs at $-2-\sqrt3,-2+\sqrt3,0$
+are $+,-,+$, proving the required alternation.
+
+By \eqref{eq:rec}, \eqref{eq:delta} and \eqref{eq:rows},
+\[
+ W=\left(\begin{array}{rrrr}
+ 18&35&5&0\\10&38&10&0\\5&35&18&0\\2&29&26&1\\ \hline
+ 1&26&29&2\\0&18&35&5\\0&10&38&10\\0&5&35&18
+ \end{array}\right),\qquad
+ \Delta_{14}=\det\begin{pmatrix}
+ 5&35&18&0\\2&29&26&1\\1&26&29&2\\0&18&35&5
+ \end{pmatrix}=-232 .
+\]
+This minor uses rows $3,4,5,6$ and all four columns. To prove the
+lower bound, observe that $W$ is unchanged by reversing both rows and
+columns. This operation preserves the signs of ordered minors.
+By Corollary~\ref{cor:cols}, it suffices to check intervals of two
+and three columns. By reversal we need only the intervals in
+Table~\ref{tab:minor}.
+
+\begin{table}[H]
+\centering
+\caption{Determinants on consecutive rows of $W$, in order of the starting row.}
+\label{tab:minor}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Columns & Determinants\\
+\midrule
+$1,2$ & $334,\ 160,\ 75,\ 23,\ 18,\ 0,\ 0$\\
+$2,3$ & $160,\ 334,\ 388,\ 165,\ 388,\ 334,\ 160$\\
+$1,2,3$ & $2262,\ 1058,\ 119,\ 229,\ 334,\ 0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Divide each row by its positive second entry and write the first
+three coordinates as $(y_i,1,t_i)$. The first two lines of
+Table~\ref{tab:minor} make $y_i$ weakly decreasing and $t_i$ strictly
+increasing. This handles arbitrary pairs of rows. For $i<j<k$ the
+normalized determinant equals
+\[
+ (t_j-t_i)(t_k-t_j)
+ \left(\frac{y_k-y_j}{t_k-t_j}-\frac{y_j-y_i}{t_j-t_i}\right).
+\]
+The last line of Table~\ref{tab:minor} says that successive slopes are nondecreasing.
+Each longer secant slope is a weighted average of the intervening
+slopes, so the expression is nonnegative for every triple. This proves
+$A\in\TN_3$.
+
+Finally the block $A[0,\ldots,4\mid0,\ldots,4]$ has first and last
+columns $e_0,e_4$. Expansion in any selected endpoint columns gives
+zero or reduces to a minor of order at most three with positive
+cofactor sign. This proves total nonnegativity of the block and of
+its transpose, the finite transformation matrix.
+\end{proof}
+
+In both this triangulation and the trivial tetrahedron of
+Proposition~\ref{prop:solid}, the least order of a negative $\Delta_k$
+is four. The least order of a negative minor of $A$ is four here
+and two for the trivial tetrahedron.
+
+\section{Decision and verification}\label{s:computation}
+Constructing $W$ takes $O(n^3)$ scalar operations by \eqref{eq:rec}.
+A decision at all orders has the same arithmetic bound by rectangular
+Neville elimination \cite[Section 2]{GL}. For clarity, delete zero rows
+and scan the active rows one column at a time. Reject negative entries.
+In a pivot column the positive entries must form an initial segment.
+A gap above a positive entry would yield a negative minor of order two
+using a later nonzero entry of the gap row. Eliminate this segment from
+bottom to top by adjacent rows, retaining its first row as a pivot.
+Skip empty columns. These steps preserve total nonnegativity by
+\cite[Proposition 2.6]{GL}. Apply the same pass to the transpose of
+the echelon form. Its columns have strictly increasing first nonzero
+positions, preserved up to zero-row deletion since the preceding row
+vanishes at each such position. Thus a successful second pass ends in
+a positive diagonal matrix. Conversely, undoing the steps preserves
+total nonnegativity by adjacent nonnegative row additions, positive
+scalings, transposition and insertion of zero rows. Each pass uses
+$O(n^2)$ row operations of length $O(n)$. This excludes bit costs.
+
+For a least-order witness, Corollary~\ref{cor:cols} gives
+$\sum_{r=1}^n(n-r+1)\binom{2n}{r}$ candidate determinants, still
+exponential in $n$. For $n=4$ this gives $298$ candidates among the $494$ nonempty
+minors. The eight tests in \cite{Liu} address the all-orders decision
+for tetrahedral data.
+
+\paragraph{Supplementary material S1}
+Lean 4 sources, exact Python checks and reproduction instructions.
+Over the rationals the proofs cover Theorems~\ref{th:main}
+and~\ref{th:glue} and Corollary~\ref{cor:cols}. At order bound $d$
+the overlap hypothesis excludes nonzero kernel vectors supported on
+at most $d$ columns.
+The face-count version assumes one empty face, nonzero top counts and
+the Euler identities. For Proposition~\ref{prop:tetra}, the real
+geometric construction is linked to the rational transformation.
+Lean checks all $424$ window minors through order three and the
+determinant $-232$. Proposition~\ref{prop:solid}, the slope argument, the final single-block
+deduction and the cost analysis are proved in the text only. The programs test the elimination implementation separately.
+
+\section*{Data and code availability}
+All face counts and determinants used in the proof are given in the text
+or derived there. Supplementary material S1 contains the input data,
+the executable checks and the Lean sources with a pinned dependency
+manifest.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in
+the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI use}
+I used OpenAI Codex (GPT-6) for proofs, code, literature searches,
+Fig.~\ref{fig:link} and writing, and GPT-6.3 Astra via Claude Code for
+the tetrahedral example. I reviewed the manuscript and take full
+responsibility for its content.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{3pt}
+\raggedright
+\bibitem{Adm}
+M. Adm, J. Garloff, Characterization, perturbation, and interval property
+of certain sign regular matrices, Linear Algebra Appl. 612 (2021) 146--161.
+\doiurl{10.1016/j.laa.2020.12.007}.
+
+\bibitem{AG}
+R. Alseidi, J. Garloff, Recognition of matrices which are sign-regular
+of a given order and a generalization of oscillatory matrices,
+Oper. Matrices 15 (2021) 729--742. \doiurl{10.7153/oam-2021-15-50}.
+
+\bibitem{A}
+C.A. Athanasiadis, Face numbers of uniform triangulations of simplicial
+complexes, Int. Math. Res. Not. 2022 (2022) 15756--15787.
+\doiurl{10.1093/imrn/rnab166}.
+
+\bibitem{AW}
+C.A. Athanasiadis, D.G. Wagner, Veronese sections and interlacing
+matrices of polynomials and formal power series,
+Math. Proc. Cambridge Philos. Soc. (2026) 1--18.
+\doiurl{10.1017/S0305004126102539}.
+Numbering follows \href{https://arxiv.org/abs/2404.12989v2}{arXiv:2404.12989v2}.
+
+\bibitem{GS}
+T.N.T. Goodman, Q. Sun, Total positivity and refinable functions with
+general dilation, Appl. Comput. Harmon. Anal. 16 (2004) 69--89.
+\doiurl{10.1016/j.acha.2004.01.001}.
+
+\bibitem{GL}
+K.R. Goodearl, T.H. Lenagan, LU decomposition of totally nonnegative
+matrices, Linear Algebra Appl. 436 (2012) 2554--2566.
+\doiurl{10.1016/j.laa.2011.11.005}.
+
+\bibitem{HKK}
+O. Holtz, S. Khrushchev, O. Kushel, Generalized Hurwitz matrices,
+generalized Euclidean algorithm, and forbidden sectors of the complex
+plane, Comput. Methods Funct. Theory 16 (2016) 395--431.
+\doiurl{10.1007/s40315-016-0156-0}.
+
+\bibitem{KT}
+O. Kushel, Generalized Euclidean algorithm and criterion of total
+non-negativity of generalized Hurwitz matrices, conference abstract,
+Probability Techniques in Analysis and Algorithms on Networks,
+St. Petersburg, 2025, p.~15. Joint work with M. Tyaglov.
+\url{https://www.mathnet.ru/eng/present48100} \accessed.
+
+\bibitem{Liu}
+R. Liu, Full interlacing for uniform triangulations, notes and Lean files,
+revision 4e3e66d, 2026.
+\url{https://github.com/harusol/interlacing-proofs/tree/4e3e66da345967ff34df78bc350284e1bc3bd2a3/subdivision}
+\accessed.
+
+\bibitem{Ty}
+M. Tyaglov, A criterion of total nonnegativity of generalized Hurwitz
+matrices and root locations of polynomials, Book of Abstracts, 20th
+Conference of the International Linear Algebra Society, Leuven,
+2016, p.~144. Joint work with O. Kushel.
+\url{https://ilas2016.cs.kuleuven.be/bookofabstracts.pdf} \accessed.
+\end{thebibliography}
+\end{document}

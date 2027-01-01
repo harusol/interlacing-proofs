@@ -4,7 +4,7 @@
 
 * **6.3. Yes.** Colored barycentric subdivision is fully interlacing for every positive number of colors. The argument factors the infinite coefficient matrix using two refinements of a cardinal spline.
 * **6.4, second part. No.** A uniform triangulation of a tetrahedron satisfies the strong interlacing property and has a Lace minor of determinant $-232$. This disproves the proposed implication.
-* **6.4, first part at size four.** For a uniform triangulation of a tetrahedron, eight specific minors of orders two to four decide full interlacing. See [the criterion and proof](tetrahedron.md). The classification in arbitrary dimension remains open here.
+* **6.4, first part at size four.** For a uniform triangulation of a tetrahedron, eight specific minors of orders two to four decide full interlacing. See [the criterion and proof](tetrahedron.md). The [general finite criterion](../finite-test/) applies in every dimension and shows that the example above first fails at order four.
 
 [Lean 4 proofs and verification instructions](lean/) cover both main answers and both directions of the size-four criterion.
 

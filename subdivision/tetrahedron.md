@@ -1,6 +1,6 @@
 # Eight finite tests for full interlacing at size four
 
-For a uniform triangulation of a tetrahedron, eight minors of order at most four decide full interlacing. This answers the size-four case of the first part of [Athanasiadis–Wagner, Question 6.4](https://arxiv.org/pdf/2404.12989v2#page=17). It does not classify higher sizes or decide which numerical data admit a geometric realization. The proof below uses a direct factorization valid at the singular join as well. No limiting step or inverse matrix is needed.
+For a uniform triangulation of a tetrahedron, eight minors of order at most four decide full interlacing. This answers the size-four case of the first part of [Athanasiadis–Wagner, Question 6.4](https://arxiv.org/pdf/2404.12989v2#page=17). A [separate criterion](../finite-test/) works in arbitrary dimension and detects the first failing order. Both criteria assume the face data admit a geometric realization when applied to triangulations. The proof below uses a direct factorization valid at the singular join as well. No limiting step or inverse matrix is needed.
 
 Both directions are [verified in Lean 4](lean/proofs/FourCriterion.lean). See the [verification guide](lean/) for the hypotheses and commands.
 

@@ -1,0 +1,48 @@
+% Incidences in the two stellar subdivisions and in the boundary link.
+\documentclass[tikz,border=3pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+   guideline/.style={draw=black!70,line width=.48pt},
+   outlinepath/.style={draw=black,line width=.82pt},
+   pt/.style={circle,fill=black,inner sep=1.18pt},
+   chosen/.style={circle,draw,fill=white,inner sep=1.65pt,line width=.78pt}]
+\coordinate (A) at (0,0);
+\coordinate (B) at (6,0);
+\coordinate (C) at (3.6,3.6);
+\coordinate (P) at (2,0);
+\coordinate (Q) at (4,0);
+\coordinate (D) at (5.2,1.2);
+\coordinate (E) at (4.4,2.4);
+\coordinate (F) at (2.4,2.4);
+\coordinate (G) at (1.2,1.2);
+\coordinate (o) at (3.2,1.2);
+% The inserted vertices are separated for legibility. Only incidence is shown.
+\coordinate (v) at (1.83,.42);
+\coordinate (w) at (1.83,.585);
+\draw[outlinepath] (A)--(B)--(C)--cycle;
+\foreach \i in {A,P,Q,B,D,E,C,F,G}
+  {\draw[guideline] (\i)--(o); \node[pt] at (\i) {};}
+\foreach \i in {A,P,o} \draw[outlinepath] (\i)--(v);
+\foreach \i in {A,o,v} \draw[outlinepath] (\i)--(w);
+\foreach \i in {o,v,w} \node[pt] at (\i) {};
+\node[chosen] at (P) {};
+\foreach \i in {A,P,Q,B} \node[below] at (\i) {$\i$};
+\node[above] at (C) {$C$};
+\node at (3.57,1.4) {$o$};
+\node at (1.43,.16) {$v$};
+\draw[thin] (v)--(1.57,.20);
+\node at (1.35,.93) {$w$};
+\draw[thin] (w)--(1.49,.84);
+\begin{scope}[shift={(10,1.7)}]
+\foreach \a/\s/\loc in {180/A/left,120/v/above,60/o/above,0/Q/right,300/{o'}/below,240/{v'}/below}{
+  \coordinate (t\a) at ({2.1*cos(\a)},{1.57*sin(\a)});
+  \draw[guideline,densely dotted] (0,0)--(t\a);
+  \node[pt] at (t\a) {};
+  \node[\loc=2pt] at (t\a) {$\s$};
+}
+\draw[outlinepath] (t180)--(t120)--(t60)--(t0)--(t300)--(t240)--cycle;
+\node[chosen] at (0,0) {};
+\node[below=2pt] at (0,0) {$P$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

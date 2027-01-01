@@ -1,0 +1,72 @@
+Lean (version 4.29.1, arm64-apple-darwin24.6.0, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+'LaceWindow.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.Data.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.mix_propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.IndependentCols.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.local_to_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.through_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.column_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.Tetra.through_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.Tetra.fails_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.face_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.face_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.window_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.column_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.column_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.face_column_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.face_column_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.Tetra.induced_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaceWindow.Tetra.geometric_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+72c7238b5a3bf72288028a0a172cb8b7da92a12c18f30fea6e9bcad7aa9c66dd  CombineBasis  compiled and replayed
+248feb718edaced5fba0fecd029f8d7cc42186eb378318defeb05c3a1f5810b1  CombineBoundary  compiled and replayed
+ca96c3e9b2dad58f3d7b50e54c28e601cbb1a66779225d597834ac347c057fc5  CombineCanonical  compiled and replayed
+76a3a46260eeb93a5b336031777467dbfa5d51ed381b3ac6ef58d8a2a04ff455  CombineDirect  compiled and replayed
+ac266b934e3639c3e1d3b6b6fa511db43c40b19930f94d36c922e8b921bd89e6  CombineFinish  compiled and replayed
+2c524e023e492e17ac313298ec66a2c0ae006550732aa49af97c34b5d7371c19  CombineGeo  compiled and replayed
+10430d3a86b0e908068287a3370d82b4920ac6635de23710a839c59ae0ffe628  CombineLaw  compiled and replayed
+eadbd9e7d71077ba8e02faddee0dcc0e61f6a50db8f6f00a18ade5f8c7b98998  CombineParts  compiled and replayed
+0f1571740ba1cf7a0574597ee619c78d025271b7226d19fa9e0508ce666a8fcb  CombineRec  compiled and replayed
+d4f406fe4dacfd3c694996bce23907c6e08c3f49518c8f259164e413d543c113  CombineUniform  compiled and replayed
+b5b4958b815714794308337b4408a264783329a37efe7c911f1ab31086d69f68  GeoBasis  compiled and replayed
+28b2f145aae9a3523ae0336952ce5adf0ce8f3d7245c9832d9b41d1763b71243  GeoCarrier  compiled and replayed
+1634d912f2d8de840a153afb27bc2cf347b6d4e8c2ced79d39a21caff98b2555  GeoCells  compiled and replayed
+85edff70f2463e35701e88746ec79c4156070fe4dd5c14d3fc5160cf1f34084c  GeoFaces  compiled and replayed
+9eaf5ffbbe0893244dc530ca5ec88bd7c33362130e0ef60c7b5300a33468451c  GeoLift  compiled and replayed
+50a4832166294822503023172d3c0ec02bfa88b4f8312bb3b931d3388c2350ff  GeoMeet  compiled and replayed
+e747525f88510ba2896e47d7bcaeefab8ba539976a7486d69968ea382dc201a9  GeoPoints  compiled and replayed
+17c54227dbbedfd6675d66db89c63e38c0ffc54d435f585578036e7e290a695c  GeoVolume  compiled and replayed
+527e44946d92444d0b5d3f1befd3e4008119ca3f2b00fd5b15561f2b2fa58b64  LaceMinor  compiled and replayed
+df844c75d322d3287c03b53db2aa207949ac6e54caa501f4ed80ed65c77cd9c7  NextCarrier  compiled and replayed
+694ddad847872db388fd847465e14792185e0a9d393cbdf5a8bb9c350ad2e9fa  NextComplex  compiled and replayed
+5bfd280637a30729f2cf59f033f2b1aa9f98c2dd49bec720c786c8149a14dfe1  NextCounts  compiled and replayed
+af19760af05d68ebf1fa19122bce02f342971bb42ebf10a5e919aa4f2970cd88  NextFaithful  compiled and replayed
+5da36a2c4904d83f4c6cd32835cab3c265a25f99644285992175ff44f14fdbc9  NextFinish  compiled and replayed
+df9171690a55c219d423437625c6522beec92d516f33368d0467d1be67ca99d8  NextGeometry  compiled and replayed
+a0beee1e94966b4bcab321281e30da8dd62d84da9d42bd93cd70d4e1e6779bd7  NextLaw  compiled and replayed
+44ec7efde43a364d7f0296e45f4e733a1447cd908f43a600823542c38bff1bca  NextMeet  compiled and replayed
+092cc387c5a1058f778ade2c804704cc8438b5482ac3f80609d7625894e735b8  NextPartition  compiled and replayed
+390e4df4fc5b637cd643ca083ad0664dec75815e580ac6aa6f8fa176cee50c7c  NextStar  compiled and replayed
+c484970f631e994834fc9355630b2f90bb9c6d39e80fbebdb3f2966edbbb70c3  NextSteps  compiled and replayed
+9e4ade4b71d08ec15e1b90812a72acf5735a543bbd38646112612c22c2c2a3a9  NextSum  compiled and replayed
+73f14eaabd59a4104bd39e1f26ce1ee60d3182862766e76feb494d09b4d5e5bd  NextTransform  compiled and replayed
+2d8b912d5a50ddd3c1f85046e80afcb06f569303d678bf466f83609cca9613e0  SplineBinet  compiled and replayed
+14a1e5286f84b353d28e8d30b9ab3176d89553588d90bc8eb003f27b8bc0b613  SplineLace  compiled and replayed
+1e6f06c9075d96059983ee4a67c55173721b350c53cd3db7c7200297d5fb83c8  SplineTN  compiled and replayed
+587312380132fa97fd58132a5c2311e9c02a8f827fd531be9a48539787c5e1d3  Strong  compiled and replayed
+091bdd07e24b73c1974a5e486593d80b8cfce7e81db916d20896e5d3bae1eeba  Synthesis  compiled and replayed
+e1182290301e8bc6f9f5d72bf9f494d4f8d77d3b8bb3e1d776e2040609af9a6b  WindowBasis  compiled and replayed
+0ebeff059af9e94747b154d723a517e1259374ab2d8ee22d51590f6c464253fc  WindowColumns  compiled and replayed
+1a46ba2e43bb312bbc5240f952ab6df0d0395358f100552b73f101d77b8f86d8  WindowCorner  compiled and replayed
+99930e10da6000053d247349ec936e6664db229e87c9fc29b9eac199e1f3fbbb  WindowCriterion  compiled and replayed
+7686b067baf8278781445fe8062fbed7c2e897e1a775ec5aaf3b828451724bbc  WindowCut  compiled and replayed
+121439d0128b47f283e02b1d6b92a80b02b2df01debd482c22cba4c68414d300  WindowFaces  compiled and replayed
+3c7adf92a320a5b15bf54383012b562a351248752098c3990b50306c96603fa2  WindowGeometry  compiled and replayed
+13c701a6423a8e30ccef1d8ebe56e7fae5a3791e19b71d6165f011013870c9c7  WindowGlue  compiled and replayed
+a00741b58eddb7acf1f11117f2755279541a5aa346e2dbc71b59630691c5d943  WindowMix  compiled and replayed
+3f8e5e0f4ffdb6f7ca161e8e3bad1f5118bc72d1f6767922b1b77bafcbb045d2  WindowSharp  compiled and replayed
+d77602ebae2663c6a0b47e69f852910c64785a92bbf97b9772fb85fa16b580bd  WindowSolid  compiled and replayed
+5950ff621da268c20c4abbc67d42053cd8b36d55607f1dd3031fde1f84db7a57  WindowSpan  compiled and replayed
+49 modules compiled and replayed
